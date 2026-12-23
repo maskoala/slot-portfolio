@@ -1,0 +1,58 @@
+
+.wk{--sh:rgba(5,7,10,.72)}.mo{--sh:rgba(176,52,98,.34)}.ra{--sh:rgba(34,1,5,.66)}.pl{--sh:rgba(1,13,16,.74)}.fi{--sh:rgba(16,3,34,.6)}.pi{--sh:rgba(3,20,36,.6)}
+
+.lg>img{position:relative;filter:drop-shadow(0 .012em .02em var(--sh)) drop-shadow(0 .03em .09em var(--sh));font-size:calc(var(--L)*.62)}
+.mo .lg>img{filter:drop-shadow(0 .012em .02em var(--sh))}
+.fx{position:absolute;inset:0;z-index:-1;pointer-events:none;container-type:inline-size}.top-fx{z-index:1}
+
+.fx:not(.top-fx)::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:100%;height:var(--pt);background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 62%,transparent) 38%,color-mix(in srgb,var(--bg) 20%,transparent) 72%,transparent)}
+.fx img,.fx svg,.fx i{position:absolute;max-width:none;height:auto;translate:-50% -50%}
+.fx i,.fx svg{left:var(--x);top:var(--y);width:var(--s);height:var(--s)}
+.disc,.hoop,.water{position:absolute;inset:0}
+.game h2:not(.live) .fx *{animation-play-state:paused!important}
+.hot{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.5}to{opacity:1}}
+
+
+.sm1{animation:sway 31s ease-in-out -9s infinite alternate}.sm2{animation:sway 43s ease-in-out -20s infinite alternate-reverse}
+@keyframes sway{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.spark{border-radius:50%;background:radial-gradient(circle,#FFF6D2 0 9%,#FFC65A 20%,rgba(255,140,38,.42) 38%,rgba(255,96,16,0) 70%);animation:rise var(--d) linear var(--t) infinite}
+@keyframes rise{0%{transform:none;opacity:0}14%{opacity:1}38%{transform:translate(calc(var(--w)*.75),calc(var(--h)*.4)) scale(.95);opacity:.95}52%{opacity:.55}62%{opacity:.9}100%{transform:translate(var(--w),var(--h)) scale(.35);opacity:0}}
+
+
+.bokeh{border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent) 0 52%,color-mix(in srgb,var(--c) 85%,transparent) 63%,transparent 70%);animation:bob var(--d) ease-in-out var(--t) infinite alternate}
+.star{overflow:visible;fill:var(--c);stroke:var(--c);stroke-width:3.4;stroke-linejoin:round;animation:bob var(--d) ease-in-out var(--t) infinite alternate}
+@keyframes bob{from{transform:rotate(var(--r,0deg))}to{transform:translate(var(--w),var(--h)) rotate(calc(var(--r,0deg) + 34deg))}}
+.fx .conf{height:calc(var(--s)*.52);border-radius:22%;background:var(--c);animation:flutter var(--d) linear var(--t) infinite}
+@keyframes flutter{0%{transform:translateY(-9cqw) rotate(var(--r));opacity:0}14%,84%{opacity:1}50%{transform:translateX(var(--w)) rotate(calc(var(--r) + 170deg)) scaleY(.45)}100%{transform:translateY(12cqw) rotate(calc(var(--r) + 340deg));opacity:0}}
+
+
+.disc{transform:scaleY(.62)}.disc img{width:235%!important}
+.fx .r0{animation:turn 150s linear infinite}.fx .r1{animation:turn 210s linear infinite reverse}
+@keyframes turn{to{transform:rotate(1turn)}}
+.glint{background:radial-gradient(closest-side,#fff 0 6%,rgba(255,240,190,.75) 12%,rgba(255,214,120,.22) 34%,transparent 62%),radial-gradient(50% 3.4% at 50% 50%,#FFF8DC 0 30%,transparent),radial-gradient(3.4% 50% at 50% 50%,#FFF8DC 0 30%,transparent);animation:twinkle 6.8s ease-in-out var(--t) infinite}
+@keyframes twinkle{0%,34%,100%{transform:scale(0) rotate(-20deg);opacity:0}14%{transform:none;opacity:1}}
+
+
+.feather{animation:fan 11s ease-in-out infinite alternate}
+@keyframes fan{from{transform:scale(.96);opacity:.5}to{transform:scale(1.05);opacity:1}}
+.fx .eye{animation:eye 9s ease-in-out infinite}.e1{animation-delay:-4.5s!important}
+@keyframes eye{0%,58%,100%{opacity:.28;transform:scale(.94)}24%{opacity:1;transform:scale(1.06)}}
+.sweep{border-radius:50%;background:conic-gradient(transparent 0 48%,rgba(120,255,228,.14) 60%,rgba(206,255,214,.66) 86%,#FFFBE0 96%,transparent 100%);-webkit-mask:radial-gradient(closest-side,transparent 54%,#000 66% 90%,transparent 100%);mask:radial-gradient(closest-side,transparent 54%,#000 66% 90%,transparent 100%);animation:sweep 9s cubic-bezier(.45,.05,.4,1) infinite}
+@keyframes sweep{0%{transform:rotate(-140deg);opacity:0}8%{opacity:.85}38%{opacity:.85}48%,100%{transform:rotate(400deg);opacity:0}}
+
+
+.hoop{transform:translateY(4%) rotate(-9deg) scaleY(.4)}.hoop img{width:250%!important;animation:turn 26s linear infinite}
+.arc{animation:turn 7s linear infinite}
+
+
+.water{animation:drift 17s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-3%,-2%) rotate(-1.2deg)}to{transform:translate(3%,2%) rotate(1.2deg)}}
+.water img{opacity:0;animation:shimmer 13.5s ease-in-out infinite}.w1{animation-delay:-4.5s!important}.w2{animation-delay:-9s!important}
+@keyframes shimmer{0%,66.7%,100%{opacity:0}33.3%{opacity:1}}
+.sun{transform-origin:8% 4%;animation:sun 12s ease-in-out infinite alternate}
+@keyframes sun{from{transform:rotate(-2.2deg);opacity:.62}to{transform:rotate(2.2deg);opacity:1}}
+
+
+.syms img{filter:drop-shadow(0 calc(var(--g)*.14) calc(var(--g)*.1) var(--sh)) drop-shadow(0 calc(var(--g)*.62) calc(var(--g)*.5) var(--sh))}
+@media (prefers-reduced-motion:reduce){.fx *{animation-play-state:paused!important}}

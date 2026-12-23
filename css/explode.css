@@ -1,0 +1,15 @@
+
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g,16px);margin-top:calc(var(--g,16px)*2)}
+.ex .film{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r,12px);background:#000}
+.ex-one{grid-column:2/-1;position:relative;overflow:hidden;border-radius:var(--r,12px);background:radial-gradient(ellipse 75% 85% at 58% 45%,#4B5868,#2C343E 78%)}
+.ex-3d{container-type:size;position:absolute;inset:0}
+.ex-3d i{--U:calc(var(--u)*1cqh);position:absolute;inset:0;margin:auto;width:calc(var(--w)*var(--U));height:calc(var(--h)*var(--U));
+ transform:perspective(calc(var(--p)*var(--U))) translate(calc(var(--tx)*var(--U)),calc(var(--ty)*var(--U))) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(calc(var(--x)*var(--U)),calc(var(--y)*var(--U)),calc((var(--n) - var(--nm))*var(--d)*var(--U)))}
+.ex-3d img{position:absolute;height:auto;max-width:none}
+.ex-3d .pl{border-radius:calc(18*var(--U));background:linear-gradient(115deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 65%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17)}
+.ex-3d .bg{background:none;overflow:hidden}
+@media (max-width:699px){
+ .ex{grid-template-columns:minmax(0,1fr)}
+ .ex-one{grid-column:auto;aspect-ratio:.8}
+ .ex-3d{--rx:var(--rxm)!important;--ry:var(--rym)!important;--p:var(--pm)!important;--d:var(--dm)!important;--nm:var(--nmm)!important;--u:var(--um)!important;--tx:var(--txm)!important;--ty:var(--tym)!important}
+}
